@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, sans-serif;
+    --font-clash-display: 'Clash Display', system-ui, sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glass morphism utility classes */
+  .glass {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-white/20 border border-white/30;
+  }
+
+  .glass-subtle {
+    @apply backdrop-blur-lg bg-white/5 border border-white/10;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-2xl font-semibold
+    shadow-elevation-2 hover:shadow-elevation-3 hover:scale-105 active:scale-95
+    transition-all duration-300 ease-out;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 bg-white/10 backdrop-blur-md text-white rounded-2xl font-semibold
+    border border-white/20 hover:bg-white/20 hover:border-white/30
+    transition-all duration-300 ease-out;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 text-neutral-700 hover:text-primary-600 rounded-xl
+    hover:bg-primary-50 transition-all duration-300 ease-out;
+  }
+
+  /* Input styling */
+  .input-glass {
+    @apply w-full px-4 py-3 bg-white/80 backdrop-blur-sm border border-neutral-200
+    rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+    transition-all duration-300 placeholder:text-neutral-400;
+  }
+
+  /* Card variants */
+  .card-glass {
+    @apply glass rounded-3xl p-6 shadow-glass hover:shadow-glass-lg
+    transition-all duration-300;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-3xl p-6 shadow-elevation-2 hover:shadow-elevation-3
+    transition-all duration-300;
+  }
+
+  /* 3D effect utilities */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+@layer utilities {
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-tropical-green;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-400 to-accent-600;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    @apply bg-neutral-100 rounded-full;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full hover:bg-neutral-400;
+  }
+
+  /* Shimmer effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* No select */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Custom animations for hero section */
+@keyframes parallax-float {
+  0%, 100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-30px) translateZ(20px);
+  }
+}
+
+@keyframes parallax-float-slow {
+  0%, 100% {
+    transform: translateY(0) translateZ(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-20px) translateZ(15px) rotateY(5deg);
+  }
+}
+
+.parallax-float {
+  animation: parallax-float 8s ease-in-out infinite;
+}
+
+.parallax-float-slow {
+  animation: parallax-float-slow 12s ease-in-out infinite;
+}
+
+/* Loading skeleton */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 50%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}

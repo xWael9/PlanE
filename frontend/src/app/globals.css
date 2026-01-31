@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --primary: 214 100% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 181 82% 42%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --border: 0 0% 90%;
+    --ring: 214 100% 54%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+    --primary: 214 100% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 181 82% 42%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --border: 0 0% 20%;
+    --ring: 214 100% 54%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/80 dark:bg-dark-800/80 backdrop-blur-xl rounded-3xl shadow-glass border border-white/20;
+  }
+
+  .glass-card-dark {
+    @apply bg-dark-900/60 backdrop-blur-xl rounded-3xl shadow-glass border border-white/10;
+  }
+
+  /* Floating Animation */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float-animation-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 via-primary-400 to-accent-500 bg-clip-text text-transparent;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-glow hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-500 hover:bg-secondary-600 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300;
+  }
+
+  /* Input Styles */
+  .input-field {
+    @apply w-full bg-white/50 dark:bg-dark-800/50 backdrop-blur-sm border border-dark-200 dark:border-dark-600 rounded-xl px-4 py-3 text-dark-800 dark:text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300;
+  }
+
+  /* Tab Styles */
+  .tab-active {
+    @apply bg-primary-500 text-white shadow-lg;
+  }
+
+  .tab-inactive {
+    @apply bg-transparent text-dark-500 dark:text-dark-300 hover:bg-dark-100 dark:hover:bg-dark-700;
+  }
+
+  /* 3D Card Effect */
+  .card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .card-3d:hover {
+    transform: rotateX(5deg) rotateY(5deg) translateZ(20px);
+  }
+
+  /* Parallax Layers */
+  .parallax-layer {
+    position: absolute;
+    will-change: transform;
+  }
+
+  /* Shimmer Effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Hero Background */
+  .hero-bg {
+    @apply relative overflow-hidden;
+    background: linear-gradient(135deg, #0a1628 0%, #1a365d 50%, #0d2137 100%);
+  }
+
+  .hero-bg::before {
+    content: '';
+    @apply absolute inset-0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(22, 119, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(19, 194, 194, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 40% 20%, rgba(250, 140, 22, 0.08) 0%, transparent 40%);
+  }
+
+  /* Noise Texture Overlay */
+  .noise-overlay::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(22, 119, 255, 0.4);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px rgba(19, 194, 194, 0.4);
+  }
+}
+
+@layer utilities {
+  /* Custom Scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text Balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation Delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
+
+/* Lightweight CSS Star Field - GPU accelerated */
+.stars-container {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, white, transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 160px 120px, white, transparent),
+    radial-gradient(2px 2px at 200px 50px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 250px 160px, white, transparent),
+    radial-gradient(2px 2px at 300px 100px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 350px 60px, white, transparent),
+    radial-gradient(2px 2px at 400px 200px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 450px 80px, white, transparent),
+    radial-gradient(2px 2px at 500px 150px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 550px 220px, white, transparent),
+    radial-gradient(2px 2px at 600px 40px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 650px 180px, white, transparent),
+    radial-gradient(2px 2px at 700px 100px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 750px 260px, white, transparent),
+    radial-gradient(2px 2px at 800px 60px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 100px 300px, white, transparent),
+    radial-gradient(2px 2px at 200px 350px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 300px 280px, white, transparent),
+    radial-gradient(2px 2px at 400px 320px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 500px 380px, white, transparent),
+    radial-gradient(2px 2px at 600px 290px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 700px 340px, white, transparent);
+  background-size: 800px 400px;
+  animation: twinkleStars 8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkleStars {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.5; }
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
