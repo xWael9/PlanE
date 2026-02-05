@@ -2,8 +2,8 @@
 const Amadeus = require('amadeus');
 
 const amadeus = new Amadeus({
-  clientId: 'd3vrXRsMOxGV7OBn9MCiuZTOAy7CMiHH',
-  clientSecret: 'OWHzQHStjsP9wwmb',
+  clientId: process.env.AMADEUS_CLIENT_ID,
+  clientSecret: process.env.AMADEUS_CLIENT_SECRET,
   hostname: 'test'
 });
 
